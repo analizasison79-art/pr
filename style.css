@@ -1,0 +1,129 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F5F2EB; /* BEIGE */
+    color: #1A1A1A; /* BLACK */
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    background-color: #FFDEE9; /* PINK */
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 3px solid #1A1A1A;
+    box-shadow: 5px 5px 0px #1A1A1A;
+}
+
+header h1 { color: #6C5CE7; margin: 0; font-size: 2.3rem; }
+
+/* Form Setup */
+#info-form-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.form-card {
+    background-color: #FFF9E6; /* YELLOW */
+    border: 3px solid #1A1A1A;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 6px 6px 0px #1A1A1A;
+}
+
+.form-card h2 { color: #6C5CE7; margin-top: 0; }
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.desc-label {
+    color: #6C5CE7;
+    margin-top: 10px;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid #1A1A1A;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+textarea { height: 70px; resize: none; }
+
+/* Main Catalog Shop */
+main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.product {
+    background-color: #FFF9E6; /* YELLOW */
+    border: 3px solid #1A1A1A;
+    border-radius: 15px;
+    padding: 20px;
+    width: 320px;
+    box-shadow: 5px 5px 0px #1A1A1A;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.badge {
+    background-color: #FFDEE9; /* PINK */
+    border: 1px solid #1A1A1A;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.product h2 { color: #1A1A1A; margin: 8px 0; font-size: 1.3rem; }
+
+input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    border: 2px solid #1A1A1A;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+button {
+    background-color: #2ECC71; /* GREEN */
+    color: white;
+    font-weight: bold;
+    border: 2px solid #1A1A1A;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 5px;
+}
+
+button:hover { transform: scale(1.02); }
+button:disabled { background-color: #cccccc; cursor: not-allowed; }
+
+#cart-section {
+    background-color: #E8F8F5; /* MINT / GREEN SHADE */
+    border: 3px solid #1A1A1A;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 5px 5px 0px #1A1A1A;
+}

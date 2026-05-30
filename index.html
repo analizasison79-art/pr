@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korylle Prints</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🖨️ KORYLLE PRINTS </h1>
+    </header>
+
+    <div id="info-form-container">
+        <div class="form-card">
+            <h2>📋 Customer Information Form</h2>
+            <p>Please fill out this form before viewing our products.</p>
+            <form id="customer-form" onsubmit="ipakitaAngShop(event)">
+                <label>Full Name:</label>
+                <input type="text" id="cust-name" required placeholder="Korylle Prints">
+
+                <label>Facebook Account Link / Name:</label>
+                <input type="text" id="cust-fb" required placeholder="https://facebook.com/korylleprints">
+
+                <label>Email Address:</label>
+                <input type="email" id="cust-email" required placeholder="korylleprints@gmail.com">
+
+                <label>Contact Number:</label>
+                <input type="tel" id="cust-phone" required placeholder="09XX XXX XXXX">
+
+                <label>Complete Delivery Address:</label>
+                <textarea id="cust-address" required placeholder="House No., Street, Barangay, City, Province"></textarea>
+
+                <button type="submit" style="background-color: #6C5CE7; color: white; width: 100%; margin-top: 15px; cursor: pointer;">Enter Shop ➔</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-shop-container" style="display: none;">
+        
+        <main>
+            <div class="product">
+                <div>
+                    <span class="badge">PERSONALIZED</span>
+                    <h2>📝 Personalized Notepad</h2>
+                    <p><strong>Specs:</strong> 50 Sheets. Perfect for gifts and corporate giveaways.</p>
+                    
+                    <label>Select Size & Binding:</label>
+                    <select id="notepad-variant">
+                        <option value="A5 Size - Glued Binding|60">A5 Size - Glued Binding (₱60.00)</option>
+                        <option value="A5 Size - Wire-O Binding|80">A5 Size - Wire-O Binding (₱80.00)</option>
+                        <option value="A6 Size - Glued Binding|40">A6 Size - Glued Binding (₱40.00)</option>
+                        <option value="A6 Size - Wire-O Binding|55">A6 Size - Wire-O Binding (₱55.00)</option>
+                    </select>
+
+                    <label class="desc-label">Design Instructions (Explain how to make it):</label>
+                    <textarea id="notepad-desc" placeholder="Example: Put the name 'Ana', pastel pink floral background..."></textarea>
+                </div>
+                <div>
+                    <label>Quantity:</label>
+                    <input type="number" id="notepad-qty" value="1" min="1">
+                    <button onclick="dagdagSaCart('Personalized Notepad', 'notepad-variant', 'notepad-desc', 'notepad-qty')">🛒 Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product">
+                <div>
+                    <span class="badge">PERSONALIZED</span>
+                    <h2>👜 Personalized Totebag</h2>
+                    <p><strong>Specs:</strong> High-quality canvas material with zipper. Durable and aesthetic.</p>
+                    
+                    <label>Select Size & Method:</label>
+                    <select id="tote-variant">
+                        <option value="Small (10x12) - Sublimation|120">Small (10x12) - Sublimation (₱120.00)</option>
+                        <option value="Medium (10x14) - Sublimation|140">Medium (10x14) - Sublimation (₱140.00)</option>
+                        <option value="Large (14x16) - Sublimation|160">Large (14x16) - Sublimation (₱160.00)</option>
+                        <option value="Medium - Heat Transfer Vinyl|180">Medium - Heat Transfer Vinyl (₱180.00)</option>
+                    </select>
+
+                    <label class="desc-label">Design Instructions:</label>
+                    <textarea id="tote-desc" placeholder="Example: Black print, place the quote 'Keep Going' at the center..."></textarea>
+                </div>
+                <div>
+                    <label>Quantity:</label>
+                    <input type="number" id="tote-qty" value="1" min="1">
+                    <button onclick="dagdagSaCart('Personalized Totebag', 'tote-variant', 'tote-desc', 'tote-qty')">🛒 Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product">
+                <div>
+                    <span class="badge">SEASONAL</span>
+                    <h2>📅 Desktop Calendar</h2>
+                    <p><strong>Specs:</strong> Double loop wire binding, soft stand, glossy photo paper.</p>
+                    
+                    <label>Select Size & Theme:</label>
+                    <select id="calendar-variant">
+                        <option value="A5 Size - Abstract Theme|150">A5 Size - Abstract Theme (₱150.00)</option>
+                        <option value="A5 Size - Chibi Theme|150">A5 Size - Chibi Theme (₱150.00)</option>
+                        <option value="A5 Size - Bible Verse|150">A5 Size - Bible Verse (₱150.00)</option>
+                        <option value="A6 Size - Chibi Theme|110">A6 Size - Chibi Theme (₱110.00)</option>
+                    </select>
+
+                    <label class="desc-label">Design Instructions / Details:</label>
+                    <textarea id="calendar-desc" placeholder="Example: For Chibi theme, please include a drawing of a nurse..."></textarea>
+                </div>
+                <div>
+                    <label>Quantity:</label>
+                    <input type="number" id="calendar-qty" value="1" min="1">
+                    <button onclick="dagdagSaCart('Desktop Calendar', 'calendar-variant', 'calendar-desc', 'calendar-qty')">🛒 Add to Cart</button>
+                </div>
+            </div>
+        </main>
+
+        <section id="cart-section">
+            <h2>🛒 Your Cart (Order Summary)</h2>
+            <div id="buyer-summary-display" style="background: #FFF9E6; padding: 10px; border-radius: 8px; border: 1px solid #1A1A1A; margin-bottom: 15px;"></div>
+            
+            <ul id="cart-list">
+                <li>Your cart is empty.</li>
+            </ul>
+            <hr style="border: 1px dashed #1A1A1A;">
+            
+            <h3 style="font-size: 1.4rem;">Total: <span style="color: #6C5CE7;">₱<span id="total-presyo">0</span></span></h3>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                <button id="btn-messenger" onclick="sendViaMessenger()" disabled style="background-color: #0084FF; color: white; font-size: 1.1rem; padding: 12px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;">
+                    💬 SEND ORDER VIA MESSENGER
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let buyerInfo = {};
+        let cartItems = [];
+        let kabuuangTotal = 0;
+
+        const KORYLLE_FB_USERNAME = "korylleprints"; 
+
+        function ipakitaAngShop(event) {
+            event.preventDefault(); 
+            
+            buyerInfo = {
+                name: document.getElementById('cust-name').value,
+                fb: document.getElementById('cust-fb').value,
+                email: document.getElementById('cust-email').value,
+                phone: document.getElementById('cust-phone').value,
+                address: document.getElementById('cust-address').value
+            };
+
+            document.getElementById('buyer-summary-display').innerHTML = `
+                <strong>Order for:</strong> ${buyerInfo.name} | <strong>FB:</strong> ${buyerInfo.fb} <br>
+                <strong>Contact:</strong> ${buyerInfo.phone} | <strong>Address:</strong> ${buyerInfo.address}
+            `;
+
+            document.getElementById('info-form-container').style.display = 'none';
+            document.getElementById('main-shop-container').style.display = 'block';
+        }
+
+        function dagdagSaCart(itemPangalan, variantId, descId, qtyId) {
+            let variantRaw = document.getElementById(variantId).value;
+            let parts = variantRaw.split('|');
+            let variantName = parts[0];
+            let presyo = parseFloat(parts[1]);
+
+            let desc = document.getElementById(descId).value;
+            let qty = parseInt(document.getElementById(qtyId).value);
+
+            if(desc.trim() === "") {
+                alert("Please explain your design instructions before adding to cart! 😊");
+                return;
+            }
+
+            let subtotal = presyo * qty;
+            kabuuangTotal += subtotal;
+
+            let cartList = document.getElementById("cart-list");
+            if (cartItems.length === 0) { cartList.innerHTML = ""; }
+
+            // Lumikha ng maayos na object para sa bawat item para madaling i-format bilang resibo mamaya
+            let itemObject = {
+                name: itemPangalan,
+                variant: variantName,
+                price: presyo,
+                quantity: qty,
+                total: subtotal,
+                note: desc
+            };
+            cartItems.push(itemObject);
+
+            let li = document.createElement("li");
+            li.innerHTML = `<strong>${qty}x</strong> ${itemPangalan} (<span style='color:#6C5CE7'>${variantName}</span>) - <strong>₱${subtotal.toLocaleString()}</strong><br><small style='color:#555;'>📝 Note: ${desc}</small><br><br>`;
+            cartList.appendChild(li);
+
+            document.getElementById('total-presyo').textContent = kabuuangTotal.toLocaleString();
+            document.getElementById('btn-messenger').disabled = false;
+            
+            document.getElementById(descId).value = "";
+            alert(`${itemPangalan} has been added to your cart!`);
+        }
+
+        // Dito natin lulutuin ang malinis at pormal na resibo!
+        function gawaReceiptText() {
+            let itemLines = "";
+            
+            // I-loop ang mga orders para maging malinis ang bawat linya ng item
+            cartItems.forEach((item, index) => {
+                itemLines += `${index + 1}. ${item.name}\n` +
+                             `   [${item.variant}]\n` +
+                             `   Qty: ${item.quantity} pc(s) x ₱${item.price} = ₱${item.total}\n` +
+                             `   📝 Note: ${item.note}\n\n`;
+            });
+
+            let receipt = 
+`============================
+🧾 KORYLLE PRINTS OFFICIAL RECEIPT
+============================
+
+👤 CUSTOMER DETAILS:
+----------------------------
+Name: ${buyerInfo.name}
+FB Account: ${buyerInfo.fb}
+Email: ${buyerInfo.email}
+Contact No: ${buyerInfo.phone}
+Address: ${buyerInfo.address}
+
+🛒 ORDER SUMMARY:
+----------------------------
+${itemLines.trim()}
+
+----------------------------
+💰 TOTAL: ₱${kabuuangTotal.toLocaleString()}
+============================
+Thank you for choosing Korylle Prints! 🖨️
+We will verify your order inside the chat.`;
+
+            return receipt;
+        }
+
+        function sendViaMessenger() {
+            let resiboMensahe = gawaReceiptText();
+            let encodedText = encodeURIComponent(resiboMensahe);
+            let messengerUrl = `https://m.me/${KORYLLE_FB_USERNAME}`;
+            
+            navigator.clipboard.writeText(resiboMensahe);
+            alert("Official Receipt copied to clipboard! Messenger will open, just paste (Ctrl+V) the clean receipt layout directly into the Korylle Prints chat. 😊");
+            
+            window.open(messengerUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
